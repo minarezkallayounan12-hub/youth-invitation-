@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة اجتماع الشباب</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#101c35,#263f62);
+ font-family:Arial,sans-serif;color:white;
+ text-align:center;padding:20px
+}
+.card{
+ width:100%;max-width:430px;background:#ffffff15;
+ border:1px solid #ffffff30;border-radius:25px;
+ padding:35px 20px;box-shadow:0 15px 40px #0005
+}
+h1{font-size:28px;color:#ffd782}
+p{font-size:19px;line-height:1.8}
+button{
+ border:0;border-radius:14px;padding:15px 24px;
+ font-size:18px;font-weight:bold;cursor:pointer;
+ margin:10px;transition:transform .2s
+}
+.yes{background:#f5c66b;color:#17243b}
+.no{background:#eeeeee;color:#333;position:relative}
+button:active{transform:scale(.95)}
+#result{font-size:22px;color:#ffe0a0;margin-top:20px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+ <div id="step1">
+  <h1>❤️ عندنا سؤال مهم!</h1>
+  <p>جاي معانا الاجتماع الجاي ؟ 😍</p>
+  <button class="yes" id="yes1" onclick="nextStep(2)">أكيد جاي ❤️</button>
+  <button class="no" id="no" onclick="runAway()">مش هاجي 😏</button>
+ </div>
+
+ <div id="step2" class="hidden">
+  <h1>كنت عارف إنك هتوافق! 😂</h1>
+  <p>طب مستعد تستمتع بفقرات ومواضيع جديدة؟</p>
+  <button class="yes" onclick="nextStep(3)">طبعًا متحمس 🔥</button>
+ </div>
+
+ <div id="step3" class="hidden">
+  <h1>آخر سؤال بقى 🎉</h1>
+  <p>هتلتزم بالحضور في المعاد؟</p>
+  <button class="yes" onclick="nextStep(4)">وعد مني ❤️</button>
+  <button class="no" onclick="nextStep(4)">هحاول 😂</button>
+ </div>
+
+ <div id="step4" class="hidden">
+  <h1>اتفقنا! ❤️🎉</h1>
+  <p>مستنيينك، ووجودك هيفرق معانا جدًا.</p>
+  <p>متتأخرش.. الاجتماع مش هيبقى حلو من غيرك! 😍</p>
+  <div id="result"> نشوفك على خير كل خميس الساعة ٧👋</div>
+ </div>
+</div>
+
+<script>
+let attempts=0;
+function nextStep(n){
+ document.querySelectorAll('.card > div').forEach(
+  el=>el.classList.add('hidden')
+ );
+ document.getElementById('step'+n).classList.remove('hidden');
+}
+function runAway(){
+ attempts++;
+ let no=document.getElementById('no');
+ let yes=document.getElementById('yes1');
+ yes.style.transform='scale('+(1+attempts*.3)+')';
+ if(attempts>=3){
+  no.innerText='خلاص موافق 😂';
+  no.onclick=()=>nextStep(2);
+ }else{
+  no.innerText='مش هتعرف تمسكني 😂';
+  no.style.transform='translate('+
+   (Math.random()*100-50)+'px,'+
+   (Math.random()*80-40)+'px)';
+ }
+}
+</script>
+</body>
+</html>
